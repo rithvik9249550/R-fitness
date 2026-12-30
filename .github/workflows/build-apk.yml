@@ -74,6 +74,14 @@ jobs:
           KEY_PASSWORD="$key_password" \
             ./gradlew --no-daemon compileDebugUnitTestKotlin assembleRelease
 
+      - name: Verify release APK signature
+        run: |
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          "$sdk_root/build-tools/36.0.0/apksigner" verify \
+            --verbose \
+            --print-certs \
+            app/build/outputs/apk/release/app-release.apk
+
       - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
