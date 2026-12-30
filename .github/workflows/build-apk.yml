@@ -24,7 +24,7 @@ jobs:
 
       - name: Accept Android SDK licences and install platform
         run: |
-          set -euo pipefail
+          set -eu
           sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           sdkmanager_bin="$(find "$sdk_root/cmdline-tools" -type f -name sdkmanager -print -quit)"
           if [[ -z "$sdkmanager_bin" ]]; then
