@@ -25,8 +25,16 @@ jobs:
       - name: Accept Android SDK licences and install platform
         run: |
           set -euo pipefail
-          yes | sdkmanager --licenses
-          sdkmanager --install "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          sdkmanager_bin="$(find "$sdk_root/cmdline-tools" -type f -name sdkmanager -print -quit)"
+          if [[ -z "$sdkmanager_bin" ]]; then
+            echo "Android SDK command-line tools were not found under $sdk_root." >&2
+            exit 1
+          fi
+          export ANDROID_HOME="$sdk_root"
+          export ANDROID_SDK_ROOT="$sdk_root"
+          yes | "$sdkmanager_bin" --licenses
+          "$sdkmanager_bin" --install "platforms;android-37" "build-tools;37.0.0" "platform-tools"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
