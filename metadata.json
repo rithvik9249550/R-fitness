@@ -1,0 +1,6 @@
+{
+  "name": "R fitness",
+  "description": "Offline-first Liquid Glass personal fitness, workout split, nutrition, cardio, habits, self-care, and ChatGPT export ecosystem.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
